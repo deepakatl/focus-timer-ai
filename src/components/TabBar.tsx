@@ -1,5 +1,6 @@
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors, spacing } from "../theme";
 
 export type TabKey = "timer" | "dashboard" | "settings";
@@ -16,8 +17,14 @@ const TABS: { key: TabKey; label: string; emoji: string }[] = [
 ];
 
 export default function TabBar({ active, onChange }: Props) {
+  const insets = useSafeAreaInsets();
+  // Add the device's own bottom inset (gesture bar / 3-button nav on Android,
+  // home indicator on iOS) on top of a bit of extra breathing room, so the
+  // tappable buttons never sit flush against the system nav area.
+  const bottomPadding = insets.bottom + spacing.md;
+
   return (
-    <View style={styles.bar}>
+    <View style={[styles.bar, { paddingBottom: bottomPadding }]}>
       {TABS.map((tab) => {
         const isActive = tab.key === active;
         return (

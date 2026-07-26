@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { SafeAreaView, StatusBar, StyleSheet, Text, View } from "react-native";
+import { StatusBar, StyleSheet, Text, View } from "react-native";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { colors, spacing } from "./src/theme";
 import TabBar, { TabKey } from "./src/components/TabBar";
 import TimerScreen from "./src/screens/TimerScreen";
@@ -35,30 +36,34 @@ export default function App() {
 
   if (!ready) {
     return (
-      <SafeAreaView style={styles.loadingContainer}>
-        <Text style={styles.loadingText}>Booting Focus Timer…</Text>
-      </SafeAreaView>
+      <SafeAreaProvider>
+        <SafeAreaView style={styles.loadingContainer}>
+          <Text style={styles.loadingText}>Booting Focus Timer…</Text>
+        </SafeAreaView>
+      </SafeAreaProvider>
     );
   }
 
   const todaySessionCount = computeDailyStats(sessions, new Date().toISOString()).sessionCount;
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.background} />
-      <View style={styles.content}>
-        {tab === "timer" && (
-          <TimerScreen
-            settings={settings}
-            onSessionComplete={handleSessionComplete}
-            sessionsCompletedToday={todaySessionCount}
-          />
-        )}
-        {tab === "dashboard" && <DashboardScreen sessions={sessions} />}
-        {tab === "settings" && <SettingsScreen settings={settings} onChange={handleSettingsChange} />}
-      </View>
-      <TabBar active={tab} onChange={setTab} />
-    </SafeAreaView>
+    <SafeAreaProvider>
+      <SafeAreaView style={styles.safeArea} edges={["top", "left", "right"]}>
+        <StatusBar barStyle="light-content" backgroundColor={colors.background} />
+        <View style={styles.content}>
+          {tab === "timer" && (
+            <TimerScreen
+              settings={settings}
+              onSessionComplete={handleSessionComplete}
+              sessionsCompletedToday={todaySessionCount}
+            />
+          )}
+          {tab === "dashboard" && <DashboardScreen sessions={sessions} />}
+          {tab === "settings" && <SettingsScreen settings={settings} onChange={handleSettingsChange} />}
+        </View>
+        <TabBar active={tab} onChange={setTab} />
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 

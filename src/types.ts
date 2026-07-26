@@ -19,6 +19,7 @@ export interface TimerSettings {
   longBreakMinutes: number;
   sessionsUntilLongBreak: number;
   hapticsEnabled: boolean;
+  soundEnabled: boolean;
 }
 
 export const DEFAULT_SETTINGS: TimerSettings = {
@@ -27,6 +28,7 @@ export const DEFAULT_SETTINGS: TimerSettings = {
   longBreakMinutes: 15,
   sessionsUntilLongBreak: 4,
   hapticsEnabled: true,
+  soundEnabled: true,
 };
 
 export interface DailyStats {

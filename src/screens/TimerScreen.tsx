@@ -13,6 +13,7 @@ import { TASK_PRESETS, TaskPreset, randomStatusMessage } from "../data/taskPrese
 import { CompletedSession, TimerSettings } from "../types";
 import { formatClock } from "../storage";
 import { useTimer } from "../hooks/useTimer";
+import { playBreakCompleteSound, playFocusCompleteSound } from "../sound";
 
 interface Props {
   settings: TimerSettings;
@@ -50,6 +51,13 @@ export default function TimerScreen({ settings, onSessionComplete, sessionsCompl
       onSessionComplete(session);
       if (settings.hapticsEnabled) {
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+      }
+      if (settings.soundEnabled) {
+        if (timer.kind === "focus") {
+          playFocusCompleteSound();
+        } else {
+          playBreakCompleteSound();
+        }
       }
     },
   });

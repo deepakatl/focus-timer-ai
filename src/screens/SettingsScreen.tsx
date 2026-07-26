@@ -8,8 +8,8 @@ interface Props {
   onChange: (settings: TimerSettings) => void;
 }
 
-const DURATION_OPTIONS = [15, 20, 25, 30, 45, 50, 60];
-const BREAK_OPTIONS = [5, 10, 15];
+const DURATION_OPTIONS = [5, 10, 15, 20, 25, 30, 45, 50, 60];
+const BREAK_OPTIONS = [1, 5, 10, 15];
 
 export default function SettingsScreen({ settings, onChange }: Props) {
   function setField<K extends keyof TimerSettings>(key: K, value: TimerSettings[K]) {
@@ -88,6 +88,15 @@ export default function SettingsScreen({ settings, onChange }: Props) {
         <Switch
           value={settings.hapticsEnabled}
           onValueChange={(v) => setField("hapticsEnabled", v)}
+          trackColor={{ false: colors.surfaceAlt, true: colors.accent }}
+        />
+      </View>
+
+      <View style={styles.switchRow}>
+        <Text style={styles.label}>Notification sound on session end</Text>
+        <Switch
+          value={settings.soundEnabled}
+          onValueChange={(v) => setField("soundEnabled", v)}
           trackColor={{ false: colors.surfaceAlt, true: colors.accent }}
         />
       </View>
