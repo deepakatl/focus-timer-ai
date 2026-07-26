@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "Focus Timer for AI Developers",
+    "slug": "focus-timer-ai-developers",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0B0F14",
+    "splash": {
+      "backgroundColor": "#0B0F14"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.focustimer.aideveloper"
+    },
+    "android": {
+      "package": "com.focustimer.aideveloper",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B0F14"
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
